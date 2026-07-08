@@ -1,0 +1,23 @@
+<header class="site-header">
+    <div class="container nav-bar">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">📚</span>
+            AI Study Buddy
+        </a>
+
+        <nav class="nav-links">
+            {% if session.get('user_id') %}
+                <!-- User is logged in -->
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('chat.chat_home') }}">Your Chats</a>
+                <span class="nav-user">{{ session.get('username') }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary nav-cta">Logout</a>
+            {% else %}
+                <!-- User is not logged in -->
+                <a href="{{ url_for('home') }}#features">Features</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary nav-cta">Get Started</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

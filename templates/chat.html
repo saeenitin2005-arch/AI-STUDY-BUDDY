@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chat — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="chat-section">
+    <div class="chat-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <h1>🤖 AI Study Tutor</h1>
+            <p>Ask any question about your studies</p>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <p>Hello! I'm your AI Study Buddy tutor. I'm here to help you understand any topic, answer questions, and support your learning journey. What would you like to learn about today?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+            <form id="chatForm" class="chat-form">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="userMessage"
+                        placeholder="Ask me anything... (e.g., 'Explain photosynthesis')"
+                        autocomplete="off"
+                        disabled
+                    >
+                    <button type="submit" id="sendBtn" class="btn btn-primary" disabled>
+                        Send
+                    </button>
+                </div>
+            </form>
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <span class="spinner"></span> AI is thinking...
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Enable input when page loads (Gemini API ready)
+    document.addEventListener('DOMContentLoaded', function() {
+        const userInput = document.getElementById('userMessage');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        
+        userInput.focus();
+    });
+
+    document.getElementById('chatForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const userMessage = document.getElementById('userMessage').value.trim();
+        const chatMessages = document.getElementById('chatMessages');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const userInput = document.getElementById('userMessage');
+        const sendBtn = document.getElementById('sendBtn');
+
+        if (!userMessage) return;
+
+        // Add user message to chat
+        const userMsgDiv = document.createElement('div');
+        userMsgDiv.className = 'message user-message';
+        userMsgDiv.innerHTML = `
+            <div class="message-content">
+                <p>${escapeHtml(userMessage)}</p>
+            </div>
+            <div class="message-avatar">👤</div>
+        `;
+        chatMessages.appendChild(userMsgDiv);
+
+        // Clear input
+        userInput.value = '';
+        userInput.disabled = true;
+        sendBtn.disabled = true;
+
+        // Show loading indicator
+        loadingIndicator.style.display = 'flex';
+
+        try {
+            // Send message to backend
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: userMessage }),
+            });
+
+            const data = await response.json();
+
+            // Hide loading indicator
+            loadingIndicator.style.display = 'none';
+
+            if (data.success) {
+                // Add AI response to chat
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = 'message bot-message';
+                botMsgDiv.innerHTML = `
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>${escapeHtml(data.response)}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(botMsgDiv);
+            } else {
+                // Show error message
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'message error-message';
+                errorDiv.innerHTML = `
+                    <div class="message-avatar">⚠️</div>
+                    <div class="message-content">
+                        <p><strong>Error:</strong> ${escapeHtml(data.error)}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(errorDiv);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+
+            loadingIndicator.style.display = 'none';
+
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'message error-message';
+            errorDiv.innerHTML = `
+                <div class="message-avatar">⚠️</div>
+                <div class="message-content">
+                    <p><strong>Network Error:</strong> Unable to reach the server. Please try again.</p>
+                </div>
+            `;
+            chatMessages.appendChild(errorDiv);
+        }
+
+        // Re-enable input
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        userInput.focus();
+
+        // Auto-scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+{% endblock %}

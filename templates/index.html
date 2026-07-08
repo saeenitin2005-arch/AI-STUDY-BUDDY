@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}AI Study Buddy — Your 24/7 AI Tutor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Your Personal <span class="highlight">AI Tutor</span>, Anytime</h1>
+        <p class="hero-subtitle">
+            Get instant help with Maths, Physics, Chemistry, Biology, and Computer Science.
+            Study smarter with AI-powered quizzes, flashcards, and notes summarizer.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started Free</a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="container">
+        <h2 class="section-title">Everything You Need to Study Better</h2>
+        <p class="section-subtitle">Powered by Google Gemini AI</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>AI Chatbot</h3>
+                <p>Ask any study question and get clear, step-by-step explanations 24/7.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Quiz Generator</h3>
+                <p>Generate custom quizzes for any subject to test your knowledge.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Notes Summarizer</h3>
+                <p>Upload a PDF and get a concise AI summary of your study material.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🃏</div>
+                <h3>Flashcards</h3>
+                <p>Create smart flashcards automatically from any topic you choose.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Study Planner</h3>
+                <p>Build a personalized study schedule that fits your goals.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracker</h3>
+                <p>Track your learning progress and see how much you've improved.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="subjects">
+    <div class="container">
+        <h2 class="section-title">Choose Your Subject</h2>
+        <div class="subjects-list">
+            <span class="subject-tag">Maths</span>
+            <span class="subject-tag">Physics</span>
+            <span class="subject-tag">Chemistry</span>
+            <span class="subject-tag">Biology</span>
+            <span class="subject-tag">Computer Science</span>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Ready to Study Smarter?</h2>
+        <p>Join AI Study Buddy and unlock your full learning potential.</p>
+        <a href="#" class="btn btn-primary btn-large">Create Free Account</a>
+    </div>
+</section>
+{% endblock %}

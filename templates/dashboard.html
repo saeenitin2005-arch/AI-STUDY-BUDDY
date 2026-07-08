@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="dashboard-welcome">
+            <h1>Welcome back, <span class="highlight">{{ username }}</span>! 👋</h1>
+            <p>You're doing amazing! Keep up the great learning momentum.</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.total_chats }}</div>
+                    <div class="stat-label">Chats</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.total_quizzes }}</div>
+                    <div class="stat-label">Quizzes Taken</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.total_pdfs }}</div>
+                    <div class="stat-label">PDFs Uploaded</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🃏</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.total_flashcards }}</div>
+                    <div class="stat-label">Flashcards</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="{{ url_for('chat.chat_home') }}" class="action-btn">
+                    <span class="action-icon">💬</span>
+                    <span class="action-text">Start AI Chat</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <span class="action-icon">📝</span>
+                    <span class="action-text">Create Quiz</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <span class="action-icon">📄</span>
+                    <span class="action-text">Upload PDF</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <span class="action-icon">🃏</span>
+                    <span class="action-text">Make Flashcards</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="dashboard-features">
+            <h2>All Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Chat</h3>
+                    <p>Ask questions and get instant explanations from our AI tutor.</p>
+                    <a href="{{ url_for('chat.chat_home') }}" class="btn btn-primary btn-small">Start Chat</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Quiz Generator</h3>
+                    <p>Create custom quizzes to test your knowledge on any topic.</p>
+                    <a href="#" class="btn btn-primary btn-small">Generate Quiz</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Summarize PDF</h3>
+                    <p>Upload a PDF and get a smart summary of your study material.</p>
+                    <a href="#" class="btn btn-primary btn-small">Upload PDF</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🃏</div>
+                    <h3>Flashcards</h3>
+                    <p>Create smart flashcards to memorize concepts quickly.</p>
+                    <a href="#" class="btn btn-primary btn-small">Create Flashcards</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Study Planner</h3>
+                    <p>Plan your study schedule and organize your learning goals.</p>
+                    <a href="#" class="btn btn-primary btn-small">Create Plan</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Tracker</h3>
+                    <p>Track your learning progress and see how much you've improved.</p>
+                    <a href="#" class="btn btn-primary btn-small">View Progress</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
