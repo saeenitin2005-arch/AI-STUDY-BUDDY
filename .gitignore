@@ -215,4 +215,29 @@ marimo/_lsp/
 __marimo__/
 
 # Streamlit
-.streamlit/secrets.toml
+.streamlit/secrets.
+
+# -----------------------------
+# AI Study Buddy
+# -----------------------------
+
+# SQLite database
+*.db
+
+# Uploaded PDF files
+uploads/
+
+# VS Code workspace settings
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+
+
+
+
+toml
